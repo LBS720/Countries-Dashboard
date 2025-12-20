@@ -1,10 +1,13 @@
 /** @format */
 
-import React, { useState } from "react";
+import React, { useEffect } from "react";
 import { createUseStyles } from "react-jss";
 import SearchBox from "../components/SearchBox";
-import CountryCard from "../components/CountryCard";
+import CountryList from "../components/CountryList";
 import titleImg from "../assets/titles/countries-dashboard-title.png";
+import { observer } from "mobx-react-lite";
+import { countriesViewStore } from "../store/countriesViewStore";
+import { countriesStore } from "../store/countriesStore";
 
 const useStyles = createUseStyles({
   centerWrapper: {
@@ -23,28 +26,25 @@ const useStyles = createUseStyles({
   },
 });
 
-const Dashboard: React.FC = () => {
-  const [search, setSearch] = useState("");
+const Dashboard: React.FC = observer(() => {
   const classes = useStyles();
+
+  useEffect(() => {
+    if (!countriesStore.countries.length) {
+      countriesStore.loadCountries();
+    }
+  }, []);
+
   return (
     <div className={classes.centerWrapper}>
       <img src={titleImg} className={classes.titleImg} />
-      <SearchBox value={search} onChange={setSearch} />
-      <CountryCard
-        country={{
-          name: {
-            common: "Example Country",
-            official: "",
-          },
-          flags: {
-            png: "https://via.placeholder.com/150",
-            svg: "",
-          },
-          population: 1000000,
-        }}
+      <SearchBox
+        value={countriesViewStore.searchQuery}
+        onChange={countriesViewStore.setSearchQuery.bind(countriesViewStore)}
       />
+      <CountryList />
     </div>
   );
-};
+});
 
 export default Dashboard;
