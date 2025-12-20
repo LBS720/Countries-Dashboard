@@ -1,7 +1,7 @@
 /** @format */
 
 import { createUseStyles } from "react-jss";
-import theme from "../theme";
+import theme from "../styles/theme";
 
 interface SortDropdownProps<T extends string> {
   label: string;
