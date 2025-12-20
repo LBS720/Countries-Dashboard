@@ -1,6 +1,7 @@
 /** @format */
 
 export const NOTIFICATION_MESSAGES = {
+  COUNTRIES_LOADING: "Loading countries...",
   COUNTRIES_LOADED: "Countries loaded successfully",
   COUNTRIES_LOAD_FAILED: "Failed to load countries",
   OFFLINE: "You appear to be offline",

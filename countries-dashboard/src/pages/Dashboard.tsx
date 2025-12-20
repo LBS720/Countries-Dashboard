@@ -7,6 +7,7 @@ import CountryList from "../components/CountryList";
 import titleImg from "../assets/titles/countries-dashboard-title.png";
 import { observer } from "mobx-react-lite";
 import Loader from "../components/Loader";
+import { NOTIFICATION_MESSAGES } from "../notifications/notificationMessages";
 import { countriesViewStore } from "../store/countriesViewStore";
 import { SortByName } from "../enums/SortByName";
 import { SortByPopulation } from "../enums/SortByPopulation";
@@ -61,7 +62,9 @@ const Dashboard: React.FC = observer(() => {
 
   return (
     <>
-      {countriesStore.isLoading && <Loader text="Loading countries..." />}
+      {countriesStore.isLoading && (
+        <Loader text={NOTIFICATION_MESSAGES.COUNTRIES_LOADING} />
+      )}
       <div className={classes.centerWrapper}>
         <img src={titleImg} className={classes.titleImg} />
         <div className={classes.sortRow}>
