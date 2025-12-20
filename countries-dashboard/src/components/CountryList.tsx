@@ -25,9 +25,6 @@ const CountryList: React.FC = observer(() => {
   const countries = countriesViewStore.filteredCountries;
   const classes = useStyles();
 
-  if (!countriesViewStore.searchQuery) {
-    return null;
-  }
 
   if (!countries.length) {
     return <div>{NO_COUNTRIES_FOUND}</div>;
