@@ -12,7 +12,6 @@ export const NOTIFICATION_MESSAGES = {
   SORTED_POP_ASC: "Sorted by population (Low → High)",
   SORTED_POP_DESC: "Sorted by population (High → Low)",
   SORTED_POP_CLEARED: "Sorting by population cleared",
-  SEARCH_RESULTS: (query: string) => `Showing results for "${query}"`,
   SEARCH_COUNT: (count: number) => `${count} countries found`,
   NO_COUNTRIES_FOUND: "No countries match your search",
 };

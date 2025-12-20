@@ -11,10 +11,8 @@ export function useNotification() {
       type: type,
       insert: "bottom",
       container: "bottom-right",
-      animationIn: ["animate__animated", "animate__slideInRight"],
-      animationOut: ["animate__animated", "animate__slideOutRight"],
       dismiss: {
-        duration: 10000,
+        duration: 5000,
         onScreen: true,
         pauseOnHover: true,
         showIcon: true,

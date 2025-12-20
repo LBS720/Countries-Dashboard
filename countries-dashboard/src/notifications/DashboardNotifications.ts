@@ -84,20 +84,5 @@ export function useDashboardNotifications() {
       );
   };
 
-  useEffect(() => {
-    if (countriesViewStore.searchQuery) {
-      showNotification(
-        NOTIFICATION_MESSAGES.SEARCH_RESULTS(countriesViewStore.searchQuery),
-        NotificationType.Info
-      );
-      showNotification(
-        NOTIFICATION_MESSAGES.SEARCH_COUNT(
-          countriesViewStore.filteredCountries.length
-        ),
-        NotificationType.Info
-      );
-    }
-  }, [showNotification]);
-
   return { handleSortByName, handleSortByPopulation };
 }

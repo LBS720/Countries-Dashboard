@@ -1,6 +1,6 @@
 /** @format */
 
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import { observer } from "mobx-react-lite";
 import { createUseStyles } from "react-jss";
 import { countriesViewStore } from "../store/countriesViewStore";
@@ -29,14 +29,20 @@ const CountryList: React.FC = observer(() => {
   const countries = countriesViewStore.filteredCountries;
   const classes = useStyles();
   const { showNotification } = useNotification();
+  const prevLength = useRef<number>(countries.length);
 
   useEffect(() => {
-    if (countries.length === NO_COUNTRIES && countriesViewStore.searchQuery) {
+    if (
+      countries.length === NO_COUNTRIES &&
+      prevLength.current > NO_COUNTRIES &&
+      countriesViewStore.searchQuery
+    ) {
       showNotification(
         NOTIFICATION_MESSAGES.NO_COUNTRIES_FOUND,
         NotificationType.Warning
       );
     }
+    prevLength.current = countries.length;
   }, [countries.length, showNotification]);
 
   if (!countries.length) {
