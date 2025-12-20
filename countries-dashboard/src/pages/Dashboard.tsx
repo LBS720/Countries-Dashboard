@@ -1,12 +1,10 @@
 /** @format */
 
-import titleImg from "../assets/titles/countries-dashboard-title.png";
-/** @format */
-
 import React, { useState } from "react";
-import SearchBox from "../components/SearchBox";
-
 import { createUseStyles } from "react-jss";
+import SearchBox from "../components/SearchBox";
+import CountryCard from "../components/CountryCard";
+import titleImg from "../assets/titles/countries-dashboard-title.png";
 
 const useStyles = createUseStyles({
   centerWrapper: {
@@ -32,6 +30,19 @@ const Dashboard: React.FC = () => {
     <div className={classes.centerWrapper}>
       <img src={titleImg} className={classes.titleImg} />
       <SearchBox value={search} onChange={setSearch} />
+      <CountryCard
+        country={{
+          name: {
+            common: "Example Country",
+            official: "",
+          },
+          flags: {
+            png: "https://via.placeholder.com/150",
+            svg: "",
+          },
+          population: 1000000,
+        }}
+      />
     </div>
   );
 };
