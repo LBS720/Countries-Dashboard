@@ -8,6 +8,7 @@ export class CountriesStore {
   countries: Country[] = [];
   isLoading: boolean = false;
   error: string | null = null;
+  loaded: boolean = false;
 
   constructor() {
     makeAutoObservable(this);
@@ -15,6 +16,7 @@ export class CountriesStore {
 
   setCountries(countries: Country[]) {
     this.countries = countries;
+    this.loaded = true;
   }
 
   setLoading(loading: boolean) {
@@ -26,6 +28,9 @@ export class CountriesStore {
   }
 
   async loadCountries(data?: Country[]) {
+    if (this.isLoading || this.loaded) {
+      return;
+    }
     this.setLoading(true);
     if (data) {
       this.setCountries(data);
