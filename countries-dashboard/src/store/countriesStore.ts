@@ -2,6 +2,7 @@
 
 import { makeAutoObservable } from "mobx";
 import type { Country } from "../models/Country";
+import { fetchCountries } from "../api/countriesApi";
 
 export class CountriesStore {
   countries: Country[] = [];
@@ -24,13 +25,22 @@ export class CountriesStore {
     this.error = error;
   }
 
-  loadCountriesFromData(data: Country[]) {
+  async loadCountries(data?: Country[]) {
     this.setLoading(true);
-    try {
+    if (data) {
       this.setCountries(data);
       this.setError(null);
-    } catch (e) {
-      console.error("Failed to load countries:", e);
+      this.setLoading(false);
+      return;
+    }
+    try {
+      const countries = await fetchCountries();
+      this.setCountries(countries);
+      this.setError(null);
+    } catch (error) {
+      this.setError("Failed to load countries" + error);
+    } finally {
+      this.setLoading(false);
     }
   }
 }

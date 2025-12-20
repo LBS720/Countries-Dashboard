@@ -30,10 +30,9 @@ export class CountriesViewStore {
   get filteredCountries(): Country[] {
     let filtered = countriesStore.countries;
     if (this.searchQuery) {
+      const search = this.searchQuery.trim().toLowerCase();
       filtered = filtered.filter((country) =>
-        country.name.common
-          .toLowerCase()
-          .includes(this.searchQuery.toLowerCase())
+        country.name.common.toLowerCase().startsWith(search)
       );
     }
     return this.sortedCountries(filtered);

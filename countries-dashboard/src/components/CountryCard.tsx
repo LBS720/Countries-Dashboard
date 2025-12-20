@@ -15,13 +15,14 @@ const useStyles = createUseStyles({
     borderRadius: theme.cardBorderRadius,
     boxShadow: theme.colors.cardShadow,
     padding: theme.cardPadding,
-    textAlign: "center",
     display: "flex",
-    flexDirection: "column",
+    flexDirection: "row",
     alignItems: "center",
-    minWidth: 220,
-    maxWidth: 320,
-    margin: "auto",
+    minHeight: 64,
+    width: "100%",
+    maxWidth: 700,
+    margin: "0 auto",
+    gap: 24,
     transition: theme.cardTransition,
     cursor: "pointer",
     "&:hover": {
@@ -30,31 +31,40 @@ const useStyles = createUseStyles({
     },
   },
   flag: {
-    fontSize: theme.cardFlagFontSize,
-    marginBottom: theme.cardFlagMarginBottom,
+    width: 48,
+    height: 36,
     borderRadius: theme.cardFlagBorderRadius,
     boxShadow: theme.colors.cardFlagShadow,
     background: theme.colors.cardFlagBg,
-    width: theme.cardFlagWidth,
-    height: theme.cardFlagHeight,
     objectFit: "contain",
     display: "block",
+    marginRight: 16,
+  },
+  info: {
+    display: "flex",
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 32,
+    width: "100%",
+    justifyContent: "space-between",
   },
   name: {
     fontSize: theme.cardNameFontSize,
     fontWeight: typography.fontWeight.bold,
-    marginBottom: theme.cardNameMarginBottom,
     color: theme.colors.text,
+    minWidth: 120,
   },
   capital: {
     fontSize: theme.cardCapitalFontSize,
     color: theme.colors.cardCapital,
-    marginBottom: theme.cardCapitalMarginBottom,
+    minWidth: 100,
   },
   population: {
     fontSize: theme.cardPopulationFontSize,
     color: theme.colors.text,
     fontWeight: typography.fontWeight.medium,
+    minWidth: 100,
+    textAlign: "right",
   },
 });
 
@@ -78,12 +88,14 @@ const CountryCard: React.FC<CountryCardProps> = ({ country }) => {
           {country.flags.png || country.flags.svg}
         </span>
       )}
-      <div className={classes.name}>{country.name.common}</div>
-      <div className={classes.capital}>
-        {country.capital ? country.capital[0] : NO_CAPITAL}
-      </div>
-      <div className={classes.population}>
-        {country.population?.toLocaleString() ?? "-"} {PEOPLE_SUFFIX}
+      <div className={classes.info}>
+        <div className={classes.name}>{country.name.common}</div>
+        <div className={classes.capital}>
+          {country.capital ? country.capital[0] : NO_CAPITAL}
+        </div>
+        <div className={classes.population}>
+          {country.population?.toLocaleString() ?? "-"} {PEOPLE_SUFFIX}
+        </div>
       </div>
     </div>
   );
