@@ -1,16 +1,19 @@
 /** @format */
 
-import React, { useEffect } from "react";
+import React from "react";
 import { createUseStyles } from "react-jss";
 import SearchBox from "../components/SearchBox";
 import CountryList from "../components/CountryList";
 import titleImg from "../assets/titles/countries-dashboard-title.png";
 import { observer } from "mobx-react-lite";
+import Loader from "../components/Loader";
+import { NOTIFICATION_MESSAGES } from "../notifications/notificationMessages";
 import { countriesViewStore } from "../store/countriesViewStore";
 import { SortByName } from "../enums/SortByName";
 import { SortByPopulation } from "../enums/SortByPopulation";
 import SortDropdown from "../components/SortDropdown";
 import { countriesStore } from "../store/countriesStore";
+import { useDashboardNotifications } from "../notifications/DashboardNotifications";
 
 const SORT_BY_NAME_LABEL = "Sort by name";
 const SORT_BY_POPULATION_LABEL = "Sort by population";
@@ -39,6 +42,8 @@ const useStyles = createUseStyles({
 
 const Dashboard: React.FC = observer(() => {
   const classes = useStyles();
+  const { handleSortByName, handleSortByPopulation } =
+    useDashboardNotifications();
   const nameSort = countriesViewStore.sortByName || SortByName.None;
   const populationSort =
     countriesViewStore.sortByPopulation || SortByPopulation.None;
@@ -55,37 +60,34 @@ const Dashboard: React.FC = observer(() => {
     { value: SortByPopulation.Desc, label: "High → Low" },
   ];
 
-  useEffect(() => {
-    if (!countriesStore.countries.length) {
-      countriesStore.loadCountries();
-    }
-  }, []);
-
   return (
-    <div className={classes.centerWrapper}>
-      <img src={titleImg} className={classes.titleImg} />
-      <div className={classes.sortRow}>
-        <SortDropdown
-          label={SORT_BY_NAME_LABEL}
-          value={nameSort}
-          options={nameSortOptions}
-          onChange={countriesViewStore.setSortByName.bind(countriesViewStore)}
+    <>
+      {countriesStore.isLoading && (
+        <Loader text={NOTIFICATION_MESSAGES.COUNTRIES_LOADING} />
+      )}
+      <div className={classes.centerWrapper}>
+        <img src={titleImg} className={classes.titleImg} />
+        <div className={classes.sortRow}>
+          <SortDropdown
+            label={SORT_BY_NAME_LABEL}
+            value={nameSort}
+            options={nameSortOptions}
+            onChange={handleSortByName}
+          />
+          <SortDropdown
+            label={SORT_BY_POPULATION_LABEL}
+            value={populationSort}
+            options={populationSortOptions}
+            onChange={handleSortByPopulation}
+          />
+        </div>
+        <SearchBox
+          value={countriesViewStore.searchQuery}
+          onChange={countriesViewStore.setSearchQuery.bind(countriesViewStore)}
         />
-        <SortDropdown
-          label={SORT_BY_POPULATION_LABEL}
-          value={populationSort}
-          options={populationSortOptions}
-          onChange={countriesViewStore.setSortByPopulation.bind(
-            countriesViewStore
-          )}
-        />
+        <CountryList />
       </div>
-      <SearchBox
-        value={countriesViewStore.searchQuery}
-        onChange={countriesViewStore.setSearchQuery.bind(countriesViewStore)}
-      />
-      <CountryList />
-    </div>
+    </>
   );
 });
 

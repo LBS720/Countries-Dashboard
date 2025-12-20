@@ -1,9 +1,15 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import App from './App.tsx'
+/** @format */
 
-createRoot(document.getElementById('root')!).render(
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import App from "./App.tsx";
+import { ReactNotifications } from "react-notifications-component";
+import "react-notifications-component/dist/theme.css";
+import "animate.css";
+
+createRoot(document.getElementById("root")!).render(
   <StrictMode>
+    <ReactNotifications />
     <App />
-  </StrictMode>,
-)
+  </StrictMode>
+);
