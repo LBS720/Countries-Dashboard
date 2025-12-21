@@ -5,11 +5,12 @@ import { countriesStore } from "./countriesStore";
 import type { Country } from "../models/Country";
 import { SortByName } from "../enums/SortByName";
 import { SortByPopulation } from "../enums/SortByPopulation";
+import { getViewCountries } from "../utils/getViewCountries";
 
 export class CountriesViewStore {
   searchQuery: string = "";
-  sortByName: SortByName = SortByName.None;
-  sortByPopulation: SortByPopulation = SortByPopulation.None;
+  sortByName: SortByName | null = null;
+  sortByPopulation: SortByPopulation | null = null;
 
   constructor() {
     makeAutoObservable(this);
@@ -19,50 +20,27 @@ export class CountriesViewStore {
     this.searchQuery = query;
   }
 
-  setSortByName(sortBy: SortByName) {
-    this.sortByName = sortBy;
+  setSortByName(sortDirection: SortByName | null) {
+    this.sortByName = sortDirection;
+    if (sortDirection && sortDirection !== SortByName.None) {
+      this.sortByPopulation = null;
+    }
   }
 
-  setSortByPopulation(sortBy: SortByPopulation) {
-    this.sortByPopulation = sortBy;
+  setSortByPopulation(sortDirection: SortByPopulation | null) {
+    this.sortByPopulation = sortDirection;
+    if (sortDirection && sortDirection !== SortByPopulation.None) {
+      this.sortByName = null;
+    }
   }
 
   get filteredCountries(): Country[] {
-    let filtered = countriesStore.countries;
-    if (this.searchQuery) {
-      const search = this.searchQuery.trim().toLowerCase();
-      filtered = filtered.filter((country) =>
-        country.name.common.toLowerCase().startsWith(search)
-      );
-    }
-    return this.sortedCountries(filtered);
-  }
-
-  sortedCountries(countries: Country[]): Country[] {
-    const sorted = [...countries];
-    switch (this.sortByName) {
-      case SortByName.Asc:
-        sorted.sort((a, b) => a.name.common.localeCompare(b.name.common));
-        break;
-      case SortByName.Desc:
-        sorted.sort((a, b) => b.name.common.localeCompare(a.name.common));
-        break;
-      case SortByName.None:
-      default:
-        break;
-    }
-    switch (this.sortByPopulation) {
-      case SortByPopulation.Asc:
-        sorted.sort((a, b) => a.population - b.population);
-        break;
-      case SortByPopulation.Desc:
-        sorted.sort((a, b) => b.population - a.population);
-        break;
-      case SortByPopulation.None:
-      default:
-        break;
-    }
-    return sorted;
+    return getViewCountries({
+      countries: countriesStore.countries,
+      searchQuery: this.searchQuery,
+      sortByNameDirection: this.sortByName,
+      sortByPopulationDirection: this.sortByPopulation,
+    });
   }
 }
 
