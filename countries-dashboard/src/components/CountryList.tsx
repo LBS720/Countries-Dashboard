@@ -20,9 +20,11 @@ const useStyles = createUseStyles({
     width: "100%",
     maxWidth: 762,
     margin: "0 auto",
-    maxHeight: "60vh",
+    maxHeight: "32vh",
     overflowY: "auto",
-    paddingTop: 16,
+    "@media (max-width: 600px)": {
+      maxHeight: "50vh",
+    },
   },
 });
 

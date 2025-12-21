@@ -4,6 +4,7 @@ import React from "react";
 import { Oval } from "react-loader-spinner";
 import { createUseStyles } from "react-jss";
 import theme from "../styles/theme";
+import { typography } from "../styles";
 
 const useStyles = createUseStyles({
   overlay: {
@@ -24,6 +25,7 @@ const useStyles = createUseStyles({
     alignItems: "center",
   },
   text: {
+    fontFamily: typography.fontFamily,
     marginTop: 24,
     fontSize: 18,
     color: theme.colors.black,
