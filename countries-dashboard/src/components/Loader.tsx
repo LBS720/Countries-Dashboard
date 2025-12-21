@@ -26,7 +26,7 @@ const useStyles = createUseStyles({
   text: {
     marginTop: 24,
     fontSize: 18,
-    color: theme.colors.loaderText,
+    color: theme.colors.black,
     fontWeight: 500,
     textAlign: "center",
   },
@@ -40,8 +40,8 @@ const Loader: React.FC<{ text?: string }> = ({ text }) => {
         <Oval
           height={56}
           width={56}
-          color={theme.colors.loaderSpinnerActive}
-          secondaryColor={theme.colors.loaderSpinner}
+          color={theme.colors.blue}
+          secondaryColor={theme.colors.lightGray}
           strokeWidth={5}
           strokeWidthSecondary={5}
           ariaLabel="loading-indicator"

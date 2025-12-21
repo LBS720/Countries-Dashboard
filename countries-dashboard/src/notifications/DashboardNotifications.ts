@@ -48,7 +48,8 @@ export function useDashboardNotifications() {
   });
 
   const handleSortByName = (value: string) => {
-    countriesViewStore.setSortByName(value as SortByName);
+    const sortValue = value === SortByName.None ? null : (value as SortByName);
+    countriesViewStore.setSortByName(sortValue);
     if (value === SortByName.Asc)
       showNotification(
         NOTIFICATION_MESSAGES.SORTED_NAME_ASC,
@@ -66,7 +67,9 @@ export function useDashboardNotifications() {
       );
   };
   const handleSortByPopulation = (value: string) => {
-    countriesViewStore.setSortByPopulation(value as SortByPopulation);
+    const sortValue =
+      value !== SortByPopulation.None ? (value as SortByPopulation) : null;
+    countriesViewStore.setSortByPopulation(sortValue);
     if (value === SortByPopulation.Asc)
       showNotification(
         NOTIFICATION_MESSAGES.SORTED_POP_ASC,
