@@ -22,6 +22,7 @@ const useStyles = createUseStyles({
     margin: "0 auto",
     maxHeight: "60vh",
     overflowY: "auto",
+    paddingTop: 16,
   },
 });
 

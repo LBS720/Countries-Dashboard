@@ -19,7 +19,7 @@ const useStyles = createUseStyles({
     flexDirection: "row",
     alignItems: "center",
     minHeight: 64,
-    width: "100%",
+    width: "95%",
     maxWidth: 700,
     margin: "0 auto",
     gap: 24,
@@ -28,6 +28,10 @@ const useStyles = createUseStyles({
     "&:hover": {
       boxShadow: theme.colors.cardShadowHover,
       transform: "translateY(-4px) scale(1)",
+    },
+    "@media (max-width: 500px)": {
+      padding: 10,
+      gap: 8,
     },
   },
   flag: {
@@ -41,34 +45,59 @@ const useStyles = createUseStyles({
     marginRight: 16,
     fontSize: 56,
     marginBottom: 12,
+    "@media (max-width: 500px)": {
+      width: 40,
+      height: 28,
+      fontSize: 32,
+      marginRight: 8,
+      marginBottom: 0,
+    },
   },
   info: {
     display: "flex",
     flexDirection: "row",
     alignItems: "center",
-    gap: 32,
+    gap: 16,
     width: "100%",
     justifyContent: "space-between",
+    "@media (max-width: 500px)": {
+      gap: 4,
+    },
   },
   name: {
     fontSize: 20,
     fontWeight: typography.fontWeight.bold,
     color: theme.colors.black,
-    minWidth: 120,
+    minWidth: 80,
     marginBottom: 8,
+    "@media (max-width: 500px)": {
+      fontSize: 13,
+      minWidth: 0,
+      marginBottom: 0,
+    },
   },
   capital: {
     fontSize: 16,
     color: theme.colors.gray,
-    minWidth: 100,
+    minWidth: 60,
     marginBottom: 4,
+    "@media (max-width: 500px)": {
+      fontSize: 11,
+      minWidth: 0,
+      marginBottom: 0,
+    },
   },
   population: {
     fontSize: 16,
     color: theme.colors.black,
     fontWeight: typography.fontWeight.medium,
-    minWidth: 100,
+    minWidth: 60,
     textAlign: "right",
+    "@media (max-width: 500px)": {
+      fontSize: 11,
+      minWidth: 0,
+      textAlign: "left",
+    },
   },
 });
 
