@@ -1,7 +1,9 @@
 /** @format */
 
+import { FormControl, InputLabel, Select, MenuItem } from "@mui/material";
 import { createUseStyles } from "react-jss";
 import theme from "../styles/theme";
+import { useState } from "react";
 
 interface SortDropdownProps<T extends string> {
   label: string;
@@ -16,32 +18,21 @@ const useStyles = createUseStyles({
     flexDirection: "column",
     gap: 4,
     minWidth: 180,
+    maxWidth: 320,
+    width: "100%",
+    boxSizing: "border-box",
+    marginBottom: 8,
+  },
+  select: {
+    borderRadius: theme.borderRadius,
+    background: theme.colors.white,
+    fontWeight: 500,
+    fontSize: 16,
+    color: theme.colors.black,
   },
   label: {
     fontWeight: 500,
     marginBottom: 2,
-    color: theme.colors.black,
-    fontSize: 15,
-  },
-  select: {
-    padding: theme.spacing.inputPadding,
-    borderRadius: theme.borderRadius,
-    border: `1.5px solid ${theme.colors.lightGray}`,
-    fontSize: theme.fontSize.input,
-    background: theme.colors.lightGray,
-    color: theme.colors.black,
-    fontWeight: 500,
-    outline: "none",
-    boxShadow: theme.colors.shadowLight,
-    transition: "border-color 0.2s, box-shadow 0.2s",
-    "&:hover": {
-      borderColor: theme.colors.gray,
-      boxShadow: theme.colors.shadowMedium,
-    },
-    "&:focus": {
-      borderColor: theme.colors.blue,
-      boxShadow: theme.colors.shadowFocus,
-    },
   },
 });
 
@@ -52,20 +43,49 @@ function SortDropdown<T extends string>({
   onChange,
 }: SortDropdownProps<T>) {
   const classes = useStyles();
+  const [open, setOpen] = useState(false);
+
   return (
     <div className={classes.root}>
-      <label className={classes.label}>{label}</label>
-      <select
-        className={classes.select}
-        value={value}
-        onChange={(e) => onChange(e.target.value as T)}
-      >
-        {options.map((opt) => (
-          <option key={opt.value} value={opt.value}>
-            {opt.label}
-          </option>
-        ))}
-      </select>
+      <FormControl fullWidth size="small">
+        <InputLabel className={classes.label}>{label}</InputLabel>
+        <Select
+          label={label}
+          value={value}
+          onChange={(e) => onChange(e.target.value as T)}
+          onOpen={() => setOpen(true)}
+          onClose={() => setOpen(false)}
+          sx={{
+            borderTopLeftRadius: theme.borderRadius,
+            borderTopRightRadius: theme.borderRadius,
+            borderBottomLeftRadius: open ? 0 : theme.borderRadius,
+            borderBottomRightRadius: open ? 0 : theme.borderRadius,
+            background: theme.colors.white,
+            fontWeight: 500,
+            fontSize: 16,
+            color: theme.colors.black,
+            transition: "border-radius 0.25s cubic-bezier(.4,0,.2,1)",
+          }}
+          MenuProps={{
+            PaperProps: {
+              sx: {
+                borderTopLeftRadius: 0,
+                borderTopRightRadius: 0,
+                borderBottomLeftRadius: theme.borderRadius,
+                borderBottomRightRadius: theme.borderRadius,
+                boxShadow: 3,
+                maxHeight: 220,
+              },
+            },
+          }}
+        >
+          {options.map((opt) => (
+            <MenuItem key={opt.value} value={opt.value} sx={{ fontSize: 15 }}>
+              {opt.label}
+            </MenuItem>
+          ))}
+        </Select>
+      </FormControl>
     </div>
   );
 }
