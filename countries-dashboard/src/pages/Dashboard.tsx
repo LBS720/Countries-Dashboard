@@ -55,7 +55,7 @@ const useStyles = createUseStyles({
     flexDirection: "column",
     justifyContent: "center",
     alignItems: "center",
-    background: `url("/src/assets/backgrounds/countries-map.webp")`,
+    background: `url("/backgrounds/countries-map.webp")`,
   },
   titleImg: {
     maxWidth: 400,

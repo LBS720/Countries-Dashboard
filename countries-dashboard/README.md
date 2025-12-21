@@ -1,73 +1,68 @@
-# React + TypeScript + Vite
+<!-- @format -->
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# Countries Dashboard
 
-Currently, two official plugins are available:
+A simple dashboard for exploring countries by population, capital city, and more. Built with React 19, MobX, react-jss, and Material-UI.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## React Compiler
+- Search countries by name
+- Sort by name or population
+- Responsive and mobile-friendly design
+- Animated dropdowns and beautiful UI
+- Custom notifications and loaders
+- Country cards with flag, name, capital, and population
+- Theming and typography via JSS and MUI
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+- React 19
+- MobX
+- react-jss
+- Material-UI (MUI)
+- TypeScript
+- Vite
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Getting Started
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+1. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+2. **Run the app locally:**
+   ```bash
+   npm run dev
+   ```
+3. **Open in browser:**
+   Navigate to [http://localhost:5173](http://localhost:5173)
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Project Structure
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- `src/components/` — UI components (CountryCard, CountryList, SearchBox, SortDropdown, etc.)
+- `src/pages/` — Main dashboard page
+- `src/store/` — MobX stores
+- `src/styles/` — Theme, typography, and global styles
+- `src/assets/` — Images, icons, backgrounds
+- `src/hooks/` — Custom hooks (notifications, etc.)
+- `src/enums/`, `src/models/` — TypeScript enums and models
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Customization
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- Change theme colors in `src/styles/theme.ts`
+- Change font in `src/styles/typography.ts`
+- Add or edit notifications in `src/hooks/useNotification.tsx`
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Docker
+
+1. **Build Docker image:**
+   ```bash
+   docker build -t countries-dashboard .
+   ```
+2. **Run the container:**
+   ```bash
+   docker run -p 8080:80 countries-dashboard
+   ```
+3. **Open in browser:**
+   Navigate to [http://localhost:8080](http://localhost:8080)
+
+The app is served with Nginx and supports client-side routing.
