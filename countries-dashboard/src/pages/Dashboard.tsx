@@ -14,12 +14,14 @@ import { SortByPopulation } from "../enums/SortByPopulation";
 import SortDropdown from "../components/SortDropdown";
 import { countriesStore } from "../store/countriesStore";
 import { useDashboardNotifications } from "../notifications/DashboardNotifications";
+import { typography } from "../styles";
 
 const SORT_BY_NAME_LABEL = "Sort by name";
 const SORT_BY_POPULATION_LABEL = "Sort by population";
 
 const useStyles = createUseStyles({
   centerWrapper: {
+    fontFamily: typography.fontFamily,
     minHeight: "92vh",
     display: "flex",
     flexDirection: "column",

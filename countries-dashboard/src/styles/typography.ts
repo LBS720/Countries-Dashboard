@@ -1,7 +1,7 @@
 /** @format */
 
 const typography = {
-  fontFamily: "Heebo, Arial, sans-serif",
+  fontFamily: "'Poppins', sans-serif",
   fontWeight: {
     regular: 400,
     medium: 500,
